@@ -1,0 +1,67 @@
+{
+  "name": "alarm-monorepo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Multi-domain monorepo for web-based tools (alarms, timers, calculators)",
+  "scripts": {
+    "dev": "pnpm --parallel --filter \"./sites/*\" dev",
+    "dev:sitio1": "pnpm --filter sitio1 dev",
+    "dev:sitio2": "pnpm --filter sitio2 dev",
+    "dev:sitio3": "pnpm --filter sitio3 dev",
+    "build": "pnpm --filter \"./packages/*\" build && pnpm --filter \"./sites/*\" build",
+    "build:sitio1": "pnpm --filter sitio1 build",
+    "build:sitio2": "pnpm --filter sitio2 build",
+    "build:sitio3": "pnpm --filter sitio3 build",
+    "test": "vitest",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test",
+    "lint": "eslint . --ext .ts,.tsx,.astro",
+    "lint:fix": "eslint . --ext .ts,.tsx,.astro --fix",
+    "format": "prettier --write \"**/*.{ts,tsx,astro,md,json}\"",
+    "format:check": "prettier --check \"**/*.{ts,tsx,astro,md,json}\"",
+    "prepare": "husky install",
+    "clean": "pnpm --parallel --filter \"./packages/*\" clean && pnpm --parallel --filter \"./sites/*\" clean"
+  },
+  "keywords": [
+    "monorepo",
+    "astro",
+    "alarm",
+    "timer",
+    "calculator",
+    "tools",
+    "multi-language",
+    "seo"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@changesets/cli": "^2.27.1",
+    "@commitlint/cli": "^18.5.0",
+    "@commitlint/config-conventional": "^18.5.0",
+    "@playwright/test": "^1.41.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "eslint": "^8.56.0",
+    "eslint-plugin-astro": "^0.31.0",
+    "husky": "^8.0.3",
+    "lint-staged": "^15.2.0",
+    "prettier": "^3.2.4",
+    "prettier-plugin-astro": "^0.13.0",
+    "typescript": "^5.3.3",
+    "vitest": "^1.2.0"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,astro}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml}": [
+      "prettier --write"
+    ]
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=8.0.0"
+  },
+  "packageManager": "pnpm@8.15.1"
+}
